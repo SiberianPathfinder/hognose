@@ -8,7 +8,8 @@ ThisBuild / homepage         := Some(uri("https://github.com/SiberianPathfinder/
 ThisBuild / scmInfo          := Some(
   ScmInfo(
     uri("https://github.com/SiberianPathfinder/hognose"),
-    "scm:git:https://github.com/SiberianPathfinder/hognose.git"
+    "scm:git:https://github.com/SiberianPathfinder/hognose.git",
+    "scm:git:git@github.com:SiberianPathfinder/hognose.git"
   )
 )
 ThisBuild / developers := List(
@@ -19,10 +20,6 @@ ThisBuild / developers := List(
     uri("https://github.com/SiberianPathfinder")
   )
 )
-
-// Fixed until the first release, so that projects built against `publishLocal` depend on
-// one version: sbt-dynver (through sbt-ci-release) would derive a new one from git on every commit.
-ThisBuild / version := "0.1.0-RC1"
 
 // Runs the Docker suites (and the benchmarks' node) on another machine's daemon:
 // `sbt -Dhognose.docker=192.168.1.50 test`, or HOGNOSE_DOCKER=192.168.1.50 in the
@@ -60,7 +57,8 @@ lazy val root = rootProject
 lazy val protocol = project
   .in(file("modules/protocol"))
   .settings(
-    name := "hognose-protocol",
+    name        := "hognose-protocol",
+    description := "Codecs of the Cassandra native protocol v4 and v5 for Scala 3",
     libraryDependencies ++= Seq(
       "org.scodec"    %% "scodec-core"       % V.scodecCore,
       "org.scodec"    %% "scodec-bits"       % V.scodecBits,
@@ -96,7 +94,8 @@ lazy val core = project
   .in(file("modules/core"))
   .dependsOn(protocol % "compile->compile;test->test")
   .settings(
-    name := "hognose-core",
+    name        := "hognose-core",
+    description := "A connection to a Cassandra node for cats-effect and fs2",
     // the DRIVER_VERSION a connection reports by default
     Compile / sourceGenerators += Def.task {
       val file = (Compile / sourceManaged).value / "hognose" / "core" / "BuildInfo.scala"
@@ -137,7 +136,8 @@ lazy val cql = project
   .in(file("modules/cql"))
   .dependsOn(core % "compile->compile;test->test", protocol % "compile->compile;test->test")
   .settings(
-    name := "hognose-cql",
+    name        := "hognose-cql",
+    description := "A native Cassandra client for Scala 3 and the Typelevel stack",
     libraryDependencies ++= Seq(
       // twiddles 1.1.0 publishes munit as a compile dependency by mistake
       ("org.typelevel" %% "twiddles-core"       % V.twiddles).exclude("org.scalameta", "munit_3"),

@@ -5,8 +5,6 @@ DataStax driver underneath. Protocol v4 and v5, LZ4, TLS, authentication, prepar
 paging, batches, LWT, a token-aware cluster session with retries and speculative execution, and
 otel4s telemetry. Tested against Cassandra 4.1 and 5.0.
 
-Not released yet: run `sbt publishLocal`, then depend on
-
 ```scala
 libraryDependencies += "io.github.siberianpathfinder" %% "hognose-cql" % "0.1.0-RC1"
 ```

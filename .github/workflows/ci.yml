@@ -25,7 +25,7 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: sbt
       - uses: sbt/setup-sbt@v1
-      - run: sbt --batch 'scalafmtCheckAll; scalafmtSbtCheck; headerCheckAll; protocol/testFull; core/testFull; cql/testFull'
+      - run: sbt --server --batch 'scalafmtCheckAll; scalafmtSbtCheck; headerCheckAll; protocol/testFull; core/testFull; cql/testFull'
 
   # the suites that start Cassandra in Docker
   integration:
@@ -39,4 +39,4 @@ jobs:
           java-version: 17
           cache: sbt
       - uses: sbt/setup-sbt@v1
-      - run: sbt --batch 'protocolIt/testFull; coreIt/testFull; cqlIt/testFull; bench/testFull'
+      - run: sbt --server --batch 'protocolIt/testFull; coreIt/testFull; cqlIt/testFull; bench/testFull'

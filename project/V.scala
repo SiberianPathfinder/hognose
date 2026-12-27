@@ -1,0 +1,18 @@
+object V {
+  val scodecCore     = "2.3.3"
+  val scodecBits     = "1.2.5"
+  val fs2            = "3.14.0"
+  val scalacCompat   = "0.1.4"
+  val ip4s           = "3.8.0"
+  val munit          = "1.3.6"
+  val munitCE        = "2.2.1"
+  val munitSC        = "1.3.1"
+  val testcontainers = "0.44.1"
+  val twiddles       = "1.1.0"
+  val catsEffect     = "3.7.1"
+  val lz4Java        = "1.12.0"
+  val otel4s         = "1.1.0"
+  val otel4sSdk      = "0.19.4"
+  val datastax       = "4.19.4"
+  val slf4j          = "2.0.17"
+}
